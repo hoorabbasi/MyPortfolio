@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hooria Sattar | AI Engineer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --primary: #3b82f6;
+    --secondary: #06b6d4;
+    --accent: #8b5cf6;
+    --bg-dark: #020617;
+    --bg-card: rgba(15, 23, 42, 0.65);
+    --text-main: #e2e8f0;
+    --text-soft: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(140deg, #020617, #020617, #0f172a);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Neural Grid Background */
+
+body::before {
+
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    background-image:
+    linear-gradient(rgba(59,130,246,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.07) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+    animation: gridMove 20s linear infinite;
+    z-index: -2;
+}
+
+@keyframes gridMove {
+
+    from { transform: translateY(0px); }
+    to { transform: translateY(40px); }
+}
+
+/* AI Particle Canvas */
+
+#ai-bg {
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+}
+
+/* container */
+
+.container {
+
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* hero */
+
+header {
+
+    text-align: center;
+    padding: 120px 20px 80px 20px;
+}
+
+header h1 {
+
+    font-size: 52px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* typing */
+
+.typing {
+
+    margin-top: 20px;
+    font-size: 20px;
+    color: var(--text-soft);
+
+    border-right: 2px solid var(--primary);
+
+    white-space: nowrap;
+    overflow: hidden;
+
+    width: 0;
+
+    animation:
+    typing 4s steps(40,end) forwards,
+    blink 1s infinite;
+}
+
+@keyframes typing {
+
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+
+    50% { border-color: transparent }
+}
+
+/* buttons */
+
+.buttons {
+
+    margin-top: 35px;
+}
+
+.buttons a {
+
+    display: inline-block;
+    padding: 12px 26px;
+    margin: 10px;
+
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.35s;
+}
+
+.btn-primary {
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color: white;
+}
+
+.btn-primary:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+    0 0 20px rgba(59,130,246,0.5);
+}
+
+.btn-secondary {
+
+    border: 1px solid rgba(148,163,184,0.3);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 15px rgba(59,130,246,0.3);
+}
+
+/* sections */
+
+section {
+
+    margin-top: 80px;
+}
+
+/* heading */
+
+h2 {
+
+    font-size: 28px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+h2::after {
+
+    content: "";
+    display: block;
+
+    width: 120px;
+    height: 3px;
+
+    margin-top: 8px;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+    );
+}
+
+/* cards */
+
+.project {
+
+    background: var(--bg-card);
+
+    padding: 30px;
+    margin-bottom: 25px;
+
+    border-radius: 16px;
+
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(59,130,246,0.15);
+
+    transition: 0.35s;
+}
+
+.project:hover {
+
+    transform: translateY(-8px);
+
+    border: 1px solid var(--primary);
+
+    box-shadow:
+    0 0 25px rgba(59,130,246,0.2);
+}
+
+.project h3 {
+
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+.project p {
+
+    color: var(--text-soft);
+}
+
+.project a {
+
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.project a:hover {
+
+    color: var(--primary);
+}
+
+/* skills */
+
+.skills {
+
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.skills span {
+
+    background: var(--bg-card);
+
+    padding: 10px 18px;
+
+    margin: 8px;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(59,130,246,0.15);
+
+    transition: 0.35s;
+}
+
+.skills span:hover {
+
+    background: rgba(59,130,246,0.1);
+
+    border: 1px solid var(--primary);
+}
+
+/* footer */
+
+footer {
+
+    text-align: center;
+    margin: 100px 0 30px 0;
+    color: var(--text-soft);
+}
+
+</style>
+
+</head>
+<body>
+
+<canvas id="ai-bg"></canvas>
+
+<div class="container">
+
+<header>
+
+<h1>Hooria Sattar</h1>
+
+<div class="typing">
+AI & Machine Learning Engineer | LLMs • Agents • Predictive Systems
+</div>
+
+<div class="buttons">
+
+<a href="mailto:hooriaabbasi12@gmail.com" class="btn-primary">Contact Me</a>
+
+<a href="" class="btn-secondary">Download CV</a>
+
+<a href="" class="btn-secondary">GitHub</a>
+
+</div>
+
+</header>
+
+<section>
+
+<h2>AI Projects</h2>
+
+<div class="project">
+
+<h3>Insight Pilot — Business Intelligence Agent</h3>
+
+<p>
+Agent-based AI system using LLM and Text-to-SQL architecture to convert natural language into business insights.
+</p>
+
+<a href="https://finalupy-umkqq7rk3aitudxez4ad2i.streamlit.app/">
+View Project →
+</a>
+
+</div>
+
+<div class="project">
+
+<h3>Ad Performance Predictor</h3>
+
+<p>
+Machine learning system predicting advertisement performance with Gemini LLM-powered caption optimization.
+</p>
+
+<a href="https://hoorabbasi-gemini-api-integration-project-ui-fwsgmi.streamlit.app/">
+View Project →
+</a>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Technical Skills</h2>
+
+<div class="skills">
+
+<span>Python</span>
+<span>Machine Learning</span>
+<span>LangChain</span>
+<span>Gemini API</span>
+<span>LLMs</span>
+<span>Text-to-SQL</span>
+<span>AI Agents</span>
+<span>SQL</span>
+<span>Streamlit</span>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>About</h2>
+
+<p style="color: var(--text-soft); max-width:700px;">
+AI Engineer specializing in intelligent agent systems, predictive modeling, and production-ready LLM applications.
+</p>
+
+</section>
+
+<footer>
+
+© 2026 Hooria Sattar — AI Engineer
+
+</footer>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("ai-bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+const particleCount = 80;
+
+class Particle {
+
+    constructor() {
+
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+
+        this.size = Math.random() * 2;
+
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+    }
+
+    update() {
+
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width)
+            this.speedX *= -1;
+
+        if (this.y < 0 || this.y > canvas.height)
+            this.speedY *= -1;
+    }
+
+    draw() {
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+
+        ctx.fillStyle = "rgba(59,130,246,0.7)";
+        ctx.fill();
+    }
+}
+
+function initParticles() {
+
+    particles = [];
+
+    for (let i = 0; i < particleCount; i++) {
+
+        particles.push(new Particle());
+    }
+}
+
+function connectParticles() {
+
+    for (let a = 0; a < particles.length; a++) {
+
+        for (let b = a; b < particles.length; b++) {
+
+            let dx = particles[a].x - particles[b].x;
+            let dy = particles[a].y - particles[b].y;
+
+            let distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 120) {
+
+                ctx.strokeStyle =
+                    "rgba(139,92,246," + (1 - distance / 120) + ")";
+
+                ctx.lineWidth = 0.5;
+
+                ctx.beginPath();
+                ctx.moveTo(particles[a].x, particles[a].y);
+                ctx.lineTo(particles[b].x, particles[b].y);
+                ctx.stroke();
+            }
+        }
+    }
+}
+
+function animate() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+
+        p.update();
+        p.draw();
+    });
+
+    connectParticles();
+
+    requestAnimationFrame(animate);
+}
+
+initParticles();
+animate();
+
+window.addEventListener("resize", () => {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    initParticles();
+});
+
+</script>
+
+</body>
+</html>
